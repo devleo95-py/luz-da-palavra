@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f2">
+  <meta name="description" content="Leia a Bíblia Sagrada em português. Escolha um livro, capítulo ou versículo, ou encontre uma passagem pela busca.">
+  <title>Luz da Palavra — Bíblia Sagrada</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="biblia.js" defer></script>
+  <script src="edicoes.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#passage-title">Ir para a leitura</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="./" aria-label="Luz da Palavra, início">
+        <span class="brand-icon" aria-hidden="true"><i class="icon icon-book"></i></span>
+        <span>Luz da Palavra<small>Bíblia Sagrada</small></span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <a class="nav-reading" href="#main-title"><i class="icon icon-book" aria-hidden="true"></i> Leitura</a>
+        <button class="nav-books" type="button" id="go-books">Livros</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell main-grid">
+    <aside class="hero" aria-label="Bíblia Sagrada em 3D">
+      <div class="hero-photo"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-heading">
+        <p class="eyebrow"><span></span> Bíblia Sagrada</p>
+        <p class="hero-title">A Palavra<br>de <em>Deus.</em></p>
+      </div>
+
+      <div class="viewer" id="viewer" tabindex="0" hidden role="group" aria-label="Modelo 3D da Bíblia. Arraste ou use as setas do teclado para girar.">
+        <div class="book-3d" id="book-model" aria-hidden="true">
+          <div class="book-hinge" id="book-hinge">
+            <div class="book-side front">
+              <div class="book-border">
+                <span class="book-cross">✝</span>
+                <span>Bíblia<br>Sagrada</span>
+              </div>
+            </div>
+            <div class="book-side model-paper paper-left">
+              <span class="paper-ornament">✦</span>
+              <span class="paper-category" id="model-category"></span>
+              <span class="paper-edition" id="model-edition">Almeida 1911</span>
+            </div>
+          </div>
+          <div class="book-side model-paper paper-right">
+            <span class="paper-reference" id="model-reference"></span>
+            <span class="paper-verse" id="model-verse"></span>
+          </div>
+          <div class="model-leaf" id="model-leaf"></div>
+          <div class="book-side back"></div>
+          <div class="book-side spine"><span>Bíblia Sagrada</span></div>
+          <div class="book-side pages page-edge"></div>
+          <div class="book-side pages page-top"></div>
+          <div class="book-side pages page-bottom"></div>
+        </div>
+      </div>
+
+      <div class="hero-bottom">
+        <button class="model-button" id="toggle-model" type="button" aria-expanded="false" aria-controls="viewer">
+          <i class="icon icon-orbit" aria-hidden="true"></i><span>Explorar em 3D</span>
+        </button>
+        <span class="model-help" id="model-help" hidden>Arraste para girar</span>
+      </div>
+    </aside>
+
+    <section class="reading" id="leitura" aria-labelledby="main-title">
+      <div class="reading-intro">
+        <p class="eyebrow"><span></span> Leitura bíblica</p>
+        <h1 id="main-title">Bíblia Sagrada</h1>
+        <div class="reading-intro-actions">
+          <p>Encontre uma passagem e mergulhe na Palavra.</p>
+          <button class="daily-trigger" id="daily-trigger" type="button" aria-haspopup="dialog" aria-controls="daily-dialog" disabled>
+            <span aria-hidden="true">✦</span> Versículo do dia
+          </button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="select-field edition-field">
+          <label for="version">Versão da Bíblia</label>
+          <span class="select-wrap"><select id="version" aria-describedby="version-note" disabled><option>Almeida 1911</option></select></span>
+          <p id="version-note" class="version-note" role="status" hidden></p>
+        </div>
+        <form id="search-form" role="search" novalidate>
+          <label class="visually-hidden" for="query">Buscar referência ou palavra na Bíblia</label>
+          <div class="searchbar">
+            <i class="icon icon-search" aria-hidden="true"></i>
+            <input id="query" type="search" autocomplete="off" maxlength="120" placeholder="Ex.: João 3:16 ou esperança">
+            <button type="submit" id="search-button" disabled>Buscar</button>
+          </div>
+        </form>
+
+        <div class="selects" aria-label="Escolher passagem">
+          <div class="select-field"><label for="book">Livro</label>
+            <span class="select-wrap"><select id="book" disabled><option>Salmos</option></select></span>
+          </div>
+          <div class="select-field"><label for="chapter">Capítulo</label>
+            <span class="select-wrap"><select id="chapter" disabled><option>23</option></select></span>
+          </div>
+          <div class="select-field"><label for="verse">Versículo</label>
+            <span class="select-wrap"><select id="verse" disabled><option>Todos</option></select></span>
+          </div>
+        </div>
+        <p id="feedback" role="status" class="feedback" hidden></p>
+      </div>
+
+      <article class="reader" aria-labelledby="passage-title">
+        <div class="reader-head">
+          <div>
+            <p class="eyebrow passage-category" id="passage-category">Antigo Testamento</p>
+            <h2 id="passage-title" tabindex="-1">Salmos 23</h2>
+          </div>
+          <div class="reader-actions">
+            <span class="edition" id="edition">Almeida 1911</span>
+            <button class="share-button" id="share-button" type="button" aria-haspopup="dialog" aria-controls="share-dialog" hidden>Compartilhar</button>
+          </div>
+        </div>
+        <div class="scripture" id="scripture" aria-busy="true">
+          <p class="reader-status">Carregando a passagem…</p>
+          <noscript>Ative o JavaScript para ler e pesquisar as passagens.</noscript>
+        </div>
+        <p class="visually-hidden" id="announcement" role="status"></p>
+        <div class="reader-nav" id="reader-nav">
+          <button id="previous" type="button" disabled><i class="icon icon-prev" aria-hidden="true"></i> Anterior</button>
+          <button id="next" type="button" disabled>Próximo <i class="icon icon-next" aria-hidden="true"></i></button>
+        </div>
+      </article>
+
+      <footer class="reading-footer">
+        <div id="edition-credit"></div>
+        <p class="app-developer-credit">Aplicativo Desenvolvido por Antônio Leonardo Costa Gonçalves - Analista e Desenvolvedor de Sistemas.</p>
+      </footer>
+    </section>
+  </main>
+  <dialog class="reader-dialog daily-dialog" id="daily-dialog" aria-labelledby="daily-title" aria-describedby="daily-quote">
+    <div class="daily-content">
+      <button class="daily-close" id="daily-close" type="button" aria-label="Fechar versículo do dia" autofocus>×</button>
+      <p class="daily-date" id="daily-date"></p>
+      <h2 id="daily-title">Versículo do dia</h2>
+      <figure class="daily-passage">
+        <blockquote id="daily-quote"></blockquote>
+        <figcaption><strong id="daily-reference"></strong><span id="daily-edition"></span></figcaption>
+      </figure>
+      <button class="daily-read" id="daily-read" type="button">Ler no capítulo</button>
+      <div class="daily-notifications" id="daily-notifications" hidden>
+        <p>Receba o versículo no celular todos os dias, por volta das 8h.</p>
+        <a id="daily-android-enable" href="./ativar-notificacoes">Ativar notificações</a>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="reader-dialog share-dialog" id="share-dialog" aria-labelledby="share-title" aria-describedby="share-reference">
+    <div class="daily-content">
+      <button class="daily-close" id="share-close" type="button" aria-label="Fechar compartilhamento" autofocus>×</button>
+      <h2 id="share-title">Compartilhar passagem</h2>
+      <p class="share-reference" id="share-reference"></p>
+      <div class="share-platforms">
+        <a id="share-whatsapp" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a id="share-instagram" href="#" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a id="share-facebook" href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
+      </div>
+      <div class="share-tools">
+        <button class="share-copy" id="share-copy" type="button">Copiar passagem</button>
+        <button class="share-copy" id="share-download" type="button">Baixar cartão</button>
+      </div>
+      <p class="share-status" id="share-status" role="status"></p>
+    </div>
+  </dialog>
+</body>
+</html>

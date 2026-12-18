@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">Luz da Palavra</string>
+    <string name="browser_unavailable">Nenhum navegador disponível para abrir esta edição.</string>
+    <string name="daily_channel_name">Versículo do dia</string>
+    <string name="daily_channel_description">Uma passagem bíblica por dia.</string>
+    <string name="daily_notification_title">Versículo do dia · %1$s</string>
+    <string name="daily_notification_edition">Almeida 1911</string>
+    <string name="daily_notification_enabled">Notificações do versículo do dia ativadas.</string>
+    <string name="share_passage_title">Compartilhar passagem</string>
+    <string name="share_passage_unavailable">Não foi possível abrir um aplicativo para compartilhar.</string>
+
+    <color name="paper">#FFFEFA</color>
+    <color name="forest">#254633</color>
+
+    <style name="LuzDaPalavraTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:statusBarColor">@color/paper</item>
+        <item name="android:navigationBarColor">@color/paper</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:colorAccent">@color/forest</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>
